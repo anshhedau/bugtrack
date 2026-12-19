@@ -52,7 +52,7 @@ bugtrack/
 ├── package.json                # Root orchestration scripts
 ├── docs/
 │   ├── API.md                  # REST API reference & curl examples
-│   ├── CODEZERO_ASSESSMENT.md  # Full CodeZero audit evidence & triage
+│   ├── CODE0_ASSESSMENT.md     # Full Code0 / CodeZero audit evidence & triage
 │   ├── codezero-evidence/      # Real CodeZero VS Code screenshots
 │   └── screenshots/            # Verified UI screenshots
 ├── server/                     # Express + Mongoose MVC API
@@ -116,7 +116,7 @@ I used **CodeZero AI IDE (`frigga.code0` `v2.3.5`)** inside Visual Studio Code c
 4. **Frontend Architecture & UX Review**: Audited `AuthContext.jsx`, `IssueDetailPage.jsx`, Axios request flows, state/error scoping, and loading behavior.
 5. **Manual Triage & Remediation of Findings**: Reviewed all 13 CodeZero findings directly against the source code — **fixing 3 confirmed issues** (`__proto__`/`constructor`/`prototype` key stripping in `server/src/utils/sanitize.js`, tighter production CSP directives in `server/src/app.js`, and returning `403 CORS_BLOCKED` instead of a generic error for disallowed CORS origins) with automated regression tests in `server/tests/security.test.js`, while documenting accepted trade-offs and rejecting false positives (`server/.env` was never committed to git; `User.email` already has a unique index; SPA fallback regex already excludes `/api`).
 
-See the complete audit breakdown, triage table, and original VS Code screenshots in [docs/CODEZERO_ASSESSMENT.md](./docs/CODEZERO_ASSESSMENT.md).
+See the complete audit breakdown, triage table, and original VS Code screenshots in [docs/CODE0_ASSESSMENT.md](./docs/CODE0_ASSESSMENT.md).
 
 | CodeZero Parallel Security Review | CodeZero Audit Findings |
 | :---: | :---: |
