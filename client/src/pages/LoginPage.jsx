@@ -6,13 +6,6 @@ import { Alert } from '../components/ui/Feedback';
 import { useAuth } from '../context/AuthContext';
 import { extractApiError } from '../utils/formatters';
 
-const DEMO_ACCOUNTS = [
-  { label: 'Admin', email: 'admin@bugtrack.dev' },
-  { label: 'Manager', email: 'manager@bugtrack.dev' },
-  { label: 'Developer', email: 'developer@bugtrack.dev' },
-  { label: 'Reporter', email: 'reporter@bugtrack.dev' }
-];
-
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -88,37 +81,12 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-5 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500">
         New to BugTrack?{' '}
         <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
           Create an account
         </Link>
       </p>
-
-      <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          Local Seed Demo Accounts
-        </p>
-        <p className="mt-1 text-xs text-slate-500">
-          Select a role to prefill its seeded email (password: <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">BugTrack!2026</code>):
-        </p>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          {DEMO_ACCOUNTS.map((acct) => (
-            <button
-              key={acct.email}
-              type="button"
-              onClick={() => {
-                setEmail(acct.email);
-                setPassword('BugTrack!2026');
-              }}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs transition-colors hover:border-brand-300 hover:bg-brand-50"
-            >
-              <span className="block font-semibold text-slate-800">{acct.label}</span>
-              <span className="block truncate text-[11px] text-slate-500">{acct.email}</span>
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

@@ -20,6 +20,10 @@ const PAGE_META = {
   '/team': {
     title: 'Team Management',
     subtitle: 'Members, open workload, and role access'
+  },
+  '/settings': {
+    title: 'Account Settings',
+    subtitle: 'Manage your profile and password'
   }
 };
 

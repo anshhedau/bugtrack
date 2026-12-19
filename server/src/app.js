@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -12,7 +14,22 @@ function createApp() {
   const app = express();
 
   app.set('trust proxy', 1);
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: env.isProduction
+        ? {
+            directives: {
+              defaultSrc: ["'self'"],
+              styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+              fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+              imgSrc: ["'self'", 'data:'],
+              scriptSrc: ["'self'"],
+              connectSrc: ["'self'", ...env.clientOrigins]
+            }
+          }
+        : false
+    })
+  );
 
   app.use(
     cors({
@@ -49,16 +66,29 @@ function createApp() {
 
   app.use('/api', apiLimiter, routes);
 
-  app.get('/', (_req, res) => {
-    res.status(200).json({
-      success: true,
-      data: {
-        name: 'BugTrack API',
-        version: '1.0.0',
-        health: '/api/health'
-      }
+  const clientDistPath = path.resolve(__dirname, '../../client/dist');
+  const shouldServeStatic =
+    env.isProduction &&
+    process.env.SERVE_STATIC !== 'false' &&
+    fs.existsSync(path.join(clientDistPath, 'index.html'));
+
+  if (shouldServeStatic) {
+    app.use(express.static(clientDistPath));
+    app.get(/^\/(?!api(?:\/|$)).*/, (_req, res) => {
+      res.sendFile(path.join(clientDistPath, 'index.html'));
     });
-  });
+  } else {
+    app.get('/', (_req, res) => {
+      res.status(200).json({
+        success: true,
+        data: {
+          name: 'BugTrack API',
+          version: '1.0.0',
+          health: '/api/health'
+        }
+      });
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

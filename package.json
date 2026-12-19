@@ -1,0 +1,17 @@
+{
+  "name": "bugtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BugTrack - Software Issue & Incident Management System",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "seed": "npm --prefix server run seed",
+    "create-admin": "npm --prefix server run create-admin"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

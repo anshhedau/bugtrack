@@ -4,6 +4,7 @@ import {
   Bug,
   LayoutDashboard,
   LogOut,
+  Settings,
   Users,
   X
 } from 'lucide-react';
@@ -15,7 +16,8 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/issues', label: 'Issues', icon: Bug },
   { to: '/activity', label: 'Activity', icon: Activity },
-  { to: '/team', label: 'Team', icon: Users }
+  { to: '/team', label: 'Team', icon: Users },
+  { to: '/settings', label: 'Settings', icon: Settings }
 ];
 
 export default function Sidebar({ isOpen, onClose }) {

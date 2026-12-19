@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bug, Plus } from 'lucide-react';
+import { Bug, Download, Plus } from 'lucide-react';
 import IssueFilters from '../components/IssueFilters';
 import IssueTable from '../components/IssueTable';
 import IssueFormModal from '../components/IssueFormModal';
@@ -10,6 +10,7 @@ import { Alert, EmptyState, PageLoader } from '../components/ui/Feedback';
 import { fetchIssues } from '../services/issueService';
 import { fetchAssignableUsers } from '../services/userService';
 import { extractApiError } from '../utils/formatters';
+import { exportIssuesToCsv } from '../utils/exportCsv';
 
 const DEFAULT_FILTERS = {
   search: '',
@@ -40,6 +41,7 @@ export default function IssuesPage() {
   const [pagination, setPagination] = useState(null);
   const [assignableUsers, setAssignableUsers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
 
@@ -97,6 +99,25 @@ export default function IssuesPage() {
     setSearchParams({}, { replace: true });
   };
 
+  const handleExportCsv = async () => {
+    setExporting(true);
+    setError('');
+    try {
+      const result = await fetchIssues({
+        ...filters,
+        search: debouncedSearch,
+        page: 1,
+        limit: 100
+      });
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      exportIssuesToCsv(result.data, `bugtrack-issues-${dateStamp}.csv`);
+    } catch (err) {
+      setError(extractApiError(err, 'Failed to export issues.'));
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -105,10 +126,22 @@ export default function IssuesPage() {
             {pagination ? `${pagination.total} total matching records` : 'Querying repository...'}
           </p>
         </div>
-        <Button size="sm" onClick={() => setCreateOpen(true)}>
-          <Plus className="h-4 w-4" />
-          Report Issue
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            loading={exporting}
+            disabled={!pagination || pagination.total === 0}
+            onClick={handleExportCsv}
+          >
+            <Download className="h-4 w-4" />
+            Export CSV
+          </Button>
+          <Button size="sm" onClick={() => setCreateOpen(true)}>
+            <Plus className="h-4 w-4" />
+            Report Issue
+          </Button>
+        </div>
       </div>
 
       <IssueFilters

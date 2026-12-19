@@ -1,0 +1,15 @@
+.git
+.gitignore
+.github
+node_modules
+server/node_modules
+client/node_modules
+client/dist
+server/.env
+client/.env
+*.log
+.DS_Store
+docs/screenshots
+server/tests
+server/jest.config.js
+coverage
