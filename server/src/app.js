@@ -6,6 +6,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const routes = require('./routes');
 const { env } = require('./config/env');
+const ApiError = require('./utils/ApiError');
 const { apiLimiter } = require('./middleware/rateLimiter');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { sanitizeObjectKeys } = require('./utils/sanitize');
@@ -20,6 +21,9 @@ function createApp() {
         ? {
             directives: {
               defaultSrc: ["'self'"],
+              baseUri: ["'self'"],
+              objectSrc: ["'none'"],
+              frameAncestors: ["'none'"],
               styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
               fontSrc: ["'self'", 'https://fonts.gstatic.com'],
               imgSrc: ["'self'", 'data:'],
@@ -39,7 +43,9 @@ function createApp() {
         if (env.clientOrigins.includes(origin)) {
           return callback(null, true);
         }
-        return callback(new Error(`Origin ${origin} is not allowed by CORS`));
+        return callback(
+          ApiError.forbidden(`Origin ${origin} is not allowed by CORS`, 'CORS_BLOCKED')
+        );
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
