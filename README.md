@@ -135,6 +135,18 @@ For local sample data (optional, idempotent):
 cd server && npm run seed
 ```
 
+Default local seed accounts (password for all: `BugTrack!2026`):
+
+| Role | Email |
+| --- | --- |
+| Admin | `admin@bugtrack.dev` |
+| Manager | `manager@bugtrack.dev` |
+| Developer | `developer@bugtrack.dev` |
+| Developer | `lucas@bugtrack.dev` |
+| Reporter | `reporter@bugtrack.dev` |
+
+> **Note:** `seed.js` refuses to use the default password when `NODE_ENV=production`. Set `SEED_DEMO_PASSWORD` explicitly if you ever seed a non-local database.
+
 ---
 
 ## Automated Tests
